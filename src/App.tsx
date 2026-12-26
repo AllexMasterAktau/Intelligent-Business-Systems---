@@ -6,9 +6,8 @@ import { BrandLogo } from './components/BrandLogo';
 import { IndustryModal } from './components/IndustryModal';
 import { IndustryPreview } from './components/IndustryPreview';
 import { RequestFormSection } from './components/RequestFormSection';
-import { RequestModal, RequestModalContext } from './components/RequestModal';
 import { TerminalPreview } from './components/TerminalPreview';
-import { buildTzMailtoHref, IBS_EMAIL, IBS_TELEGRAM } from './config/contact';
+import { IBS_EMAIL, IBS_TELEGRAM } from './config/contact';
 import {
   CURRENCY_OPTIONS,
   FAQ_ITEMS,
@@ -60,7 +59,6 @@ export default function App() {
 
   const [activeFlagship, setActiveFlagship] = useState<FlagshipTerminal | null>(null);
   const [activeIndustry, setActiveIndustry] = useState<IndustrySolution | null>(null);
-  const [requestContext, setRequestContext] = useState<RequestModalContext | null>(null);
   const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_ITEMS[0].id);
 
   const toggleSave = (id: string) => {
@@ -88,20 +86,12 @@ export default function App() {
     });
   };
 
-  const openRequestModal = (ctx: RequestModalContext) => {
-    setActiveFlagship(null);
-    setActiveIndustry(null);
-    updateDraft({ selectedItem: ctx.prefillOption, currency });
-    setRequestContext(ctx);
-  };
-
   const scrollToContact = (prefillItem?: string) => {
     if (prefillItem) {
       updateDraft({ selectedItem: prefillItem });
     }
     setActiveFlagship(null);
     setActiveIndustry(null);
-    setRequestContext(null);
     const el = document.getElementById('contact');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -531,27 +521,15 @@ export default function App() {
                           </p>
                         </div>
 
-                        <div className="pt-3.5 border-t border-[#1c273b] flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <a
-                              href={buildTzMailtoHref({
-                                name: solution.name,
-                                category: solution.category,
-                                currency,
-                              })}
-                              onClick={(event) => {
-                                event.preventDefault();
-                                openRequestModal({
-                                  name: solution.name,
-                                  category: solution.category,
-                                  prefillOption: `${solution.category}: ${solution.name}`,
-                                });
-                              }}
-                              className="inline-flex items-center justify-center min-h-[44px] px-3.5 text-xs font-semibold text-slate-100 bg-[#172136] border border-[#354764] hover:border-[#f0a01c] rounded-sm transition-colors duration-150 whitespace-nowrap cursor-pointer"
-                            >
-                              Запросить ТЗ
-                            </a>
-                          </div>
+                        <div className="pt-3 border-t border-[#1c273b] flex items-center justify-between gap-3 px-0.5">
+                          <button
+                            type="button"
+                            onClick={() => setActiveIndustry(solution)}
+                            className="inline-flex items-center gap-1.5 min-h-[44px] pr-2 text-xs font-medium text-slate-300 hover:text-[#f0a01c] transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                          >
+                            <span>Открыть обзор</span>
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
 
                           <button
                             type="button"
@@ -708,36 +686,14 @@ export default function App() {
         isSaved={activeFlagship ? savedIds.includes(activeFlagship.id) : false}
         onToggleSave={toggleSave}
         onClose={() => setActiveFlagship(null)}
-        onOrderSimilar={(terminal) =>
-          openRequestModal({
-            name: terminal.name,
-            category: terminal.categoryLabel,
-            prefillOption: `Флагман: ${terminal.name}`,
-          })
-        }
+        onOrderSimilar={(terminal) => scrollToContact(`Флагман: ${terminal.name}`)}
       />
 
       <IndustryModal
         solution={activeIndustry}
-        currency={currency}
         isSaved={activeIndustry ? savedIds.includes(activeIndustry.id) : false}
         onToggleSave={toggleSave}
         onClose={() => setActiveIndustry(null)}
-        onRequestSpec={(solution) =>
-          openRequestModal({
-            name: solution.name,
-            category: solution.category,
-            prefillOption: `${solution.category}: ${solution.name}`,
-          })
-        }
-      />
-
-      <RequestModal
-        context={requestContext}
-        currency={currency}
-        onClose={() => setRequestContext(null)}
-        onSaveDraft={updateDraft}
-        onGoToFullForm={(prefillOption) => scrollToContact(prefillOption)}
       />
     </div>
   );

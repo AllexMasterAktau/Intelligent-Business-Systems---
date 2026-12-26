@@ -1,26 +1,21 @@
 import { Bookmark, Maximize2, Minimize2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { buildTzMailtoHref } from '../config/contact';
-import { CurrencyCode, IndustrySolution } from '../types/ibs';
+import { IndustrySolution } from '../types/ibs';
 import { BrandLogo } from './BrandLogo';
 import { IndustryPreview } from './IndustryPreview';
 
 interface IndustryModalProps {
   solution: IndustrySolution | null;
-  currency: CurrencyCode;
   isSaved: boolean;
   onToggleSave: (id: string) => void;
   onClose: () => void;
-  onRequestSpec: (solution: IndustrySolution) => void;
 }
 
 export function IndustryModal({
   solution,
-  currency,
   isSaved,
   onToggleSave,
   onClose,
-  onRequestSpec,
 }: IndustryModalProps) {
   const [zoomed, setZoomed] = useState(false);
 
@@ -49,12 +44,6 @@ export function IndustryModal({
   }, [solution, zoomed, onClose]);
 
   if (!solution) return null;
-
-  const requestMailtoHref = buildTzMailtoHref({
-    name: solution.name,
-    category: solution.category,
-    currency,
-  });
 
   return (
     <div
@@ -184,20 +173,10 @@ export function IndustryModal({
                 </div>
 
                 <div className="pt-2 flex flex-wrap items-center gap-3">
-                  <a
-                    href={requestMailtoHref}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      onRequestSpec(solution);
-                    }}
-                    className="inline-flex items-center justify-center min-h-[44px] px-5 text-sm font-semibold text-[#0b111d] bg-[#f0a01c] hover:bg-[#f5b03d] rounded-sm transition-colors duration-150 cursor-pointer whitespace-nowrap"
-                  >
-                    Запросить ТЗ
-                  </a>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="inline-flex items-center justify-center min-h-[44px] px-4 text-sm font-medium text-slate-300 border border-[#243147] hover:border-[#354764] hover:text-white rounded-sm transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center justify-center min-h-[44px] px-5 text-sm font-medium text-slate-200 border border-[#354764] hover:border-[#f0a01c] hover:text-white rounded-sm transition-colors duration-150 cursor-pointer whitespace-nowrap"
                   >
                     Закрыть
                   </button>
