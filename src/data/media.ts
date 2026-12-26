@@ -201,6 +201,22 @@ export const MEDIA_REGISTRY: {
       accentHex: '#28b47e',
     },
 
+    // [Бьюти-сектор]
+    'beauty-unit-econ': {
+      primary: '/assets/aistudio/4_7f91f8e4.jpeg',
+      localSlot: './assets/beauty-unit-economics.jpg',
+      alt: 'Превью отраслевого терминала IBS для бьюти-сектора: юнит-экономика мастера, кабинета и рентабельность процедур',
+      label: 'IBS Beauty Unit Economics',
+      accentHex: '#28b47e',
+    },
+    'beauty-procedure-cost': {
+      primary: '/assets/aistudio/Gemini_Generated_Image_08ca1ee537f67a1f_75c7eb56.jpeg',
+      localSlot: './assets/beauty-cost-booking.jpg',
+      alt: 'Интерфейс калькулятора себестоимости процедур, техкарты материалов и сетки записи IBS',
+      label: 'IBS Beauty Cost & Booking Terminal',
+      accentHex: '#28b47e',
+    },
+
     // [Грузчики и логистика]
     'log-moving-rigging': {
       primary: '/assets/aistudio/movers-calc_18ff95d8.jpeg',
