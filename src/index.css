@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+:root {
+  --ibs-bg: #0b111d;
+  --ibs-surface: #121a2a;
+  --ibs-surface-elevated: #172136;
+  --ibs-border: #243147;
+  --ibs-border-strong: #354764;
+  --ibs-text: #eef2f7;
+  --ibs-text-secondary: #a8b4c7;
+  --ibs-text-muted: #7f8ea6;
+  --ibs-accent: #f0a01c;
+  --ibs-accent-hover: #f5b03d;
+  --ibs-accent-ink: #0b111d;
+  --ibs-success: #28b47e;
+  --ibs-warn: #eab308;
+
+  /* Safe-area & Dual-Screen / Foldable segment variables */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --hinge-width: 0px;
+  --seg-0-width: 100%;
+  --seg-1-width: 0px;
+}
+
+@media (horizontal-viewport-segments: 2) {
+  :root {
+    --seg-0-width: env(viewport-segment-width 0 0, 50vw);
+    --seg-1-width: env(viewport-segment-width 1 0, 50vw);
+    --hinge-width: calc(env(viewport-segment-left 1 0, 50vw) - env(viewport-segment-right 0 0, 50vw));
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ibs-bg);
+  color: var(--ibs-text);
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--ibs-bg);
+  color: var(--ibs-text);
+  overflow-x: clip;
+  letter-spacing: 0.01em;
+}
+
+.font-mono-tabular {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fluid typography */
+.ibs-h1 {
+  font-size: clamp(1.95rem, 3.8vw + 0.6rem, 3.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.ibs-h2 {
+  font-size: clamp(1.4rem, 2vw + 0.5rem, 2.05rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.ibs-lead {
+  font-size: clamp(0.95rem, 0.5vw + 0.85rem, 1.12rem);
+  line-height: 1.65;
+}
+
+/* Safe area padding helpers */
+.ibs-safe-px {
+  padding-left: max(1rem, var(--safe-left));
+  padding-right: max(1rem, var(--safe-right));
+}
+
+@media (min-width: 640px) {
+  .ibs-safe-px {
+    padding-left: max(1.5rem, var(--safe-left));
+    padding-right: max(1.5rem, var(--safe-right));
+  }
+}
+
+.ibs-safe-header {
+  padding-top: var(--safe-top);
+}
+
+.ibs-safe-footer {
+  padding-bottom: max(2rem, var(--safe-bottom));
+}
+
+/* Horizontal scrollbar hiding for mobile chip bar */
+.ibs-scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #2c3b54 transparent;
+}
+
+.ibs-scroll-x::-webkit-scrollbar {
+  height: 4px;
+}
+
+.ibs-scroll-x::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ibs-scroll-x::-webkit-scrollbar-thumb {
+  background-color: #2c3b54;
+  border-radius: 2px;
+}
+
+/* Foldable & Dual-Screen hinge-aware layouts (incl. Apple Duo emulation) */
+.ibs-dual-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .ibs-dual-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ibs-dual-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ibs-modal-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .ibs-modal-split {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+
+@media (horizontal-viewport-segments: 2) {
+  .ibs-fold-aware-2,
+  .ibs-dual-grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, var(--seg-0-width)) minmax(0, var(--seg-1-width));
+    column-gap: max(24px, var(--hinge-width));
+    row-gap: 1.25rem;
+  }
+
+  .ibs-dual-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: max(24px, var(--hinge-width));
+    row-gap: 1.25rem;
+  }
+
+  .ibs-modal-split {
+    display: grid;
+    grid-template-columns: minmax(0, calc(var(--seg-0-width) - 2rem)) minmax(0, calc(var(--seg-1-width) - 2rem));
+    column-gap: max(32px, var(--hinge-width));
+    align-items: start;
+  }
+
+  .ibs-hinge-avoid {
+    padding-left: max(1rem, var(--safe-left));
+    padding-right: max(1rem, var(--safe-right));
+  }
+}
+
+/* Optional emulated dual-screen preview class (data-fold-mode="dual") */
+.ibs-fold-dual-sim .ibs-modal-split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 36px;
+  position: relative;
+}
+
+.ibs-fold-dual-sim .ibs-modal-split::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to bottom,
+    #354764 0px,
+    #354764 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  pointer-events: none;
+}
+
+@media (vertical-viewport-segments: 2) {
+  .ibs-modal-dialog {
+    max-height: calc(env(viewport-segment-height 0 0, 50vh) - 1rem);
+  }
+}
+
+/* Crisp flat terminal focus rings */
+:focus-visible {
+  outline: 2px solid var(--ibs-accent);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle modal entrance */
+@keyframes ibs-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ibs-animate-in {
+  animation: ibs-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Safe brand logo presentation on dark slate panels (zero box/frame artifacts) */
+.ibs-logo-clean {
+  background: transparent;
+  border: 0;
+  filter: drop-shadow(0 0 0 transparent);
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.ibs-logo-blend-fallback {
+  mix-blend-mode: lighten;
+  filter: contrast(1.22) brightness(0.95) saturate(1.08);
+  mask-image: radial-gradient(ellipse 92% 72% at 50% 48%, #000 68%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 72% at 50% 48%, #000 68%, transparent 100%);
+}

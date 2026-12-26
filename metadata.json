@@ -1,0 +1,6 @@
+{
+  "name": "Intelligent Business Systems® (IBS) — Аналитические терминалы",
+  "description": "Портфолио B2B аналитических терминалов и Local-First веб-приложений для бизнеса: аудит процессов, сценарный анализ, инвестиционные модели и отраслевые калькуляторы с экспортом в PDF и CSV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

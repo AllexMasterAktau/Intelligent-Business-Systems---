@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Intelligent Business Systems">
+  <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#E2E8F0" stroke-width="2.5" stroke-linejoin="miter" fill="#0B111D"/>
+  <polygon points="32,12 49,22 49,42 32,52 15,42 15,22" stroke="#F0A01C" stroke-width="1.5" stroke-linejoin="miter" fill="none" opacity="0.85"/>
+  <path d="M32 4V18M56 18L44 25M56 46L44 39M32 60V46M8 46L20 39M8 18L20 25" stroke="#94A3B8" stroke-width="1.75"/>
+  <rect x="26" y="26" width="12" height="12" transform="rotate(45 32 32)" fill="#E2E8F0"/>
+  <rect x="29" y="29" width="6" height="6" transform="rotate(45 32 32)" fill="#0B111D"/>
+</svg>
